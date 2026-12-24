@@ -435,16 +435,17 @@ class AssertNaturalEventExistsInput(BaseModel):
     term: str = Field(
         description="The organization's word for what is being claimed — a term's `key`, e.g. 'AIS'. Not a category id and not a graph: a claim names a word, and every view that declares that word will hold what you write. The word is created if the organization has not used it before; a view that declares no category for it simply will not draw it."
     )
-    inputs: Annotated[
-        tuple["RoleMappingInput", ...] | None, GraphQLDefault("[]")
-    ] = Field(
-        default=None, description="List of entity IDs that are inputs to this event"
+    inputs: Annotated[tuple["RoleMappingInput", ...] | None, GraphQLDefault("[]")] = (
+        Field(
+            default=None, description="List of entity IDs that are inputs to this event"
+        )
     )
     "List of entity IDs that are inputs to this event\nDefault: []"
-    outputs: Annotated[
-        tuple["RoleMappingInput", ...] | None, GraphQLDefault("[]")
-    ] = Field(
-        default=None, description="List of entity IDs that are outputs of this event"
+    outputs: Annotated[tuple["RoleMappingInput", ...] | None, GraphQLDefault("[]")] = (
+        Field(
+            default=None,
+            description="List of entity IDs that are outputs of this event",
+        )
     )
     "List of entity IDs that are outputs of this event\nDefault: []"
     supporting_evidence: Annotated[
@@ -533,16 +534,17 @@ class AssertProtocolEventExistsInput(BaseModel):
     term: str = Field(
         description="The organization's word for what is being claimed — a term's `key`, e.g. 'AIS'. Not a category id and not a graph: a claim names a word, and every view that declares that word will hold what you write. The word is created if the organization has not used it before; a view that declares no category for it simply will not draw it."
     )
-    inputs: Annotated[
-        tuple["RoleMappingInput", ...] | None, GraphQLDefault("[]")
-    ] = Field(
-        default=None, description="List of entity IDs that are inputs to this event"
+    inputs: Annotated[tuple["RoleMappingInput", ...] | None, GraphQLDefault("[]")] = (
+        Field(
+            default=None, description="List of entity IDs that are inputs to this event"
+        )
     )
     "List of entity IDs that are inputs to this event\nDefault: []"
-    outputs: Annotated[
-        tuple["RoleMappingInput", ...] | None, GraphQLDefault("[]")
-    ] = Field(
-        default=None, description="List of entity IDs that are outputs of this event"
+    outputs: Annotated[tuple["RoleMappingInput", ...] | None, GraphQLDefault("[]")] = (
+        Field(
+            default=None,
+            description="List of entity IDs that are outputs of this event",
+        )
     )
     "List of entity IDs that are outputs of this event\nDefault: []"
     supporting_evidence: Annotated[
@@ -1222,13 +1224,13 @@ class CreateNaturalEventCategoryInput(BaseModel):
     kind: EventKind = Field(
         description="Whether the event arises in the system itself (INTRINSIC, e.g. mitosis) or is applied from outside (EXTRINSIC, e.g. a protocol step)"
     )
-    inputs: Annotated[
-        tuple["EventRoleInput", ...] | None, GraphQLDefault("[]")
-    ] = Field(default=None, description="Input node roles")
+    inputs: Annotated[tuple["EventRoleInput", ...] | None, GraphQLDefault("[]")] = (
+        Field(default=None, description="Input node roles")
+    )
     "Input node roles\nDefault: []"
-    outputs: Annotated[
-        tuple["EventRoleInput", ...] | None, GraphQLDefault("[]")
-    ] = Field(default=None, description="Output node roles")
+    outputs: Annotated[tuple["EventRoleInput", ...] | None, GraphQLDefault("[]")] = (
+        Field(default=None, description="Output node roles")
+    )
     "Output node roles\nDefault: []"
     properties: Annotated[
         tuple["PropertyDefinitionInput", ...] | None, GraphQLDefault("[]")
@@ -1283,13 +1285,13 @@ class CreateProtocolEventCategoryInput(BaseModel):
     kind: EventKind = Field(
         description="Whether the event arises in the system itself (INTRINSIC, e.g. mitosis) or is applied from outside (EXTRINSIC, e.g. a protocol step)"
     )
-    inputs: Annotated[
-        tuple["EventRoleInput", ...] | None, GraphQLDefault("[]")
-    ] = Field(default=None, description="Input node roles")
+    inputs: Annotated[tuple["EventRoleInput", ...] | None, GraphQLDefault("[]")] = (
+        Field(default=None, description="Input node roles")
+    )
     "Input node roles\nDefault: []"
-    outputs: Annotated[
-        tuple["EventRoleInput", ...] | None, GraphQLDefault("[]")
-    ] = Field(default=None, description="Output node roles")
+    outputs: Annotated[tuple["EventRoleInput", ...] | None, GraphQLDefault("[]")] = (
+        Field(default=None, description="Output node roles")
+    )
     "Output node roles\nDefault: []"
     properties: Annotated[
         tuple["PropertyDefinitionInput", ...] | None, GraphQLDefault("[]")
@@ -1843,13 +1845,13 @@ class EventDefinitionInput(BaseModel):
     kind: EventKind = Field(
         description="Whether the event arises in the system itself (INTRINSIC, e.g. mitosis) or is applied from outside (EXTRINSIC, e.g. a protocol step)"
     )
-    inputs: Annotated[
-        tuple["EventRoleInput", ...] | None, GraphQLDefault("[]")
-    ] = Field(default=None, description="Input node roles")
+    inputs: Annotated[tuple["EventRoleInput", ...] | None, GraphQLDefault("[]")] = (
+        Field(default=None, description="Input node roles")
+    )
     "Input node roles\nDefault: []"
-    outputs: Annotated[
-        tuple["EventRoleInput", ...] | None, GraphQLDefault("[]")
-    ] = Field(default=None, description="Output node roles")
+    outputs: Annotated[tuple["EventRoleInput", ...] | None, GraphQLDefault("[]")] = (
+        Field(default=None, description="Output node roles")
+    )
     "Output node roles\nDefault: []"
     properties: Annotated[
         tuple["PropertyDefinitionInput", ...] | None, GraphQLDefault("[]")
@@ -1949,9 +1951,9 @@ class GraphExtensionsInput(BaseModel):
         tuple["MeasurementDefinitionInput", ...] | None, GraphQLDefault("[]")
     ] = Field(default=None, description="Measurement definitions")
     "Measurement definitions\nDefault: []"
-    events: Annotated[
-        tuple[EventDefinitionInput, ...] | None, GraphQLDefault("[]")
-    ] = Field(default=None, description="Event definitions")
+    events: Annotated[tuple[EventDefinitionInput, ...] | None, GraphQLDefault("[]")] = (
+        Field(default=None, description="Event definitions")
+    )
     "Event definitions\nDefault: []"
     model_config = ConfigDict(
         frozen=True, extra="forbid", populate_by_name=True, use_enum_values=True
@@ -2492,9 +2494,9 @@ class PairsQueryPlanInput(BaseModel):
     matches: tuple[MatchPathInput, ...] = Field(
         description="The paths to match, as a table query's are"
     )
-    wheres: Annotated[
-        tuple["WhereClauseInput", ...] | None, GraphQLDefault("[]")
-    ] = Field(default=None, description="Predicates over matched nodes' properties")
+    wheres: Annotated[tuple["WhereClauseInput", ...] | None, GraphQLDefault("[]")] = (
+        Field(default=None, description="Predicates over matched nodes' properties")
+    )
     "Predicates over matched nodes' properties\nDefault: []"
     source: PairEndInput = Field(description="The node every pair starts from")
     target: PairEndInput = Field(description="The node every pair ends at")
@@ -4836,16 +4838,19 @@ class EdgeDrawing(BaseModel):
     )
     graph: EdgeDrawingGraph
     "The view this drawing belongs to"
-    category: Annotated[
-        EdgeDrawingCategoryBaseEntityCategory
-        | EdgeDrawingCategoryBaseMeasurementCategory
-        | EdgeDrawingCategoryBaseNaturalEventCategory
-        | EdgeDrawingCategoryBaseProtocolEventCategory
-        | EdgeDrawingCategoryBaseRelationCategory
-        | EdgeDrawingCategoryBaseStructureCategory
-        | EdgeDrawingCategoryBaseStructureRelationCategory,
-        Field(discriminator="typename"),
-    ] | EdgeDrawingCategoryBaseCatchAll
+    category: (
+        Annotated[
+            EdgeDrawingCategoryBaseEntityCategory
+            | EdgeDrawingCategoryBaseMeasurementCategory
+            | EdgeDrawingCategoryBaseNaturalEventCategory
+            | EdgeDrawingCategoryBaseProtocolEventCategory
+            | EdgeDrawingCategoryBaseRelationCategory
+            | EdgeDrawingCategoryBaseStructureCategory
+            | EdgeDrawingCategoryBaseStructureRelationCategory,
+            Field(discriminator="typename"),
+        ]
+        | EdgeDrawingCategoryBaseCatchAll
+    )
     "The category this view draws the claim under. A participation names the *event's* category, which is a node category — hence the base interface rather than EdgeCategory"
     model_config = ConfigDict(frozen=True)
 
@@ -5486,23 +5491,29 @@ class NodeDrawing(BaseModel):
     )
     graph: NodeDrawingGraph
     "The view this drawing belongs to"
-    category: Annotated[
-        NodeDrawingCategoryBaseEntityCategory
-        | NodeDrawingCategoryBaseMeasurementCategory
-        | NodeDrawingCategoryBaseNaturalEventCategory
-        | NodeDrawingCategoryBaseProtocolEventCategory
-        | NodeDrawingCategoryBaseRelationCategory
-        | NodeDrawingCategoryBaseStructureCategory
-        | NodeDrawingCategoryBaseStructureRelationCategory,
-        Field(discriminator="typename"),
-    ] | NodeDrawingCategoryBaseCatchAll
+    category: (
+        Annotated[
+            NodeDrawingCategoryBaseEntityCategory
+            | NodeDrawingCategoryBaseMeasurementCategory
+            | NodeDrawingCategoryBaseNaturalEventCategory
+            | NodeDrawingCategoryBaseProtocolEventCategory
+            | NodeDrawingCategoryBaseRelationCategory
+            | NodeDrawingCategoryBaseStructureCategory
+            | NodeDrawingCategoryBaseStructureRelationCategory,
+            Field(discriminator="typename"),
+        ]
+        | NodeDrawingCategoryBaseCatchAll
+    )
     "The category this view draws the claim under — what the word means here"
-    node: Annotated[
-        NodeDrawingNodeBaseEntity
-        | NodeDrawingNodeBaseNaturalEvent
-        | NodeDrawingNodeBaseProtocolEvent,
-        Field(discriminator="typename"),
-    ] | NodeDrawingNodeBaseCatchAll
+    node: (
+        Annotated[
+            NodeDrawingNodeBaseEntity
+            | NodeDrawingNodeBaseNaturalEvent
+            | NodeDrawingNodeBaseProtocolEvent,
+            Field(discriminator="typename"),
+        ]
+        | NodeDrawingNodeBaseCatchAll
+    )
     "The node as this view holds it, with the properties this view derives. Its graph and label are true here, which they cannot be on a result that stands for every view at once"
     model_config = ConfigDict(frozen=True)
 
@@ -8421,12 +8432,15 @@ class GetNodeQuery(BaseModel):
     """View-grain reads: these name their view, and refuse a node the view does not admit.
     `node(id, graph)` succeeds exactly when `nodes(graph:)` could list it."""
 
-    node: Annotated[
-        GetNodeQueryNodeBaseEntity
-        | GetNodeQueryNodeBaseNaturalEvent
-        | GetNodeQueryNodeBaseProtocolEvent,
-        Field(discriminator="typename"),
-    ] | GetNodeQueryNodeBaseCatchAll
+    node: (
+        Annotated[
+            GetNodeQueryNodeBaseEntity
+            | GetNodeQueryNodeBaseNaturalEvent
+            | GetNodeQueryNodeBaseProtocolEvent,
+            Field(discriminator="typename"),
+        ]
+        | GetNodeQueryNodeBaseCatchAll
+    )
     "Get a node by ID, as the named view holds it. Refused when that view does not admit the node; the claim itself is `instance(id:)`"
 
     class Arguments(BaseModel):
@@ -16672,12 +16686,15 @@ class KraphApi:
 
     async def aget_node(
         self, id: IDCoercible, graph: IDCoercible, task: TaskLike | None = None
-    ) -> Annotated[
-        GetNodeQueryNodeBaseEntity
-        | GetNodeQueryNodeBaseNaturalEvent
-        | GetNodeQueryNodeBaseProtocolEvent,
-        Field(discriminator="typename"),
-    ] | GetNodeQueryNodeBaseCatchAll:
+    ) -> (
+        Annotated[
+            GetNodeQueryNodeBaseEntity
+            | GetNodeQueryNodeBaseNaturalEvent
+            | GetNodeQueryNodeBaseProtocolEvent,
+            Field(discriminator="typename"),
+        ]
+        | GetNodeQueryNodeBaseCatchAll
+    ):
         """GetNode
          View-grain reads: these name their view, and refuse a node the view does not admit.
          `node(id, graph)` succeeds exactly when `nodes(graph:)` could list it.
